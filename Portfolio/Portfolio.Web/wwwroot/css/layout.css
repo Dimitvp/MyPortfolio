@@ -1053,3 +1053,12 @@ footer .social-links li:first-child { margin-left: 0; }
    margin: 0 0 30px 26%;
 }
 
+/* Skill bar: MySQL */
+.mysql {
+   width: 30%;
+   animation: mysql 2s ease;
+}
+@keyframes mysql {
+   0%   { width: 0; }
+   100% { width: 30%; }
+}
