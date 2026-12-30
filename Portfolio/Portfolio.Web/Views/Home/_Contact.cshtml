@@ -37,10 +37,6 @@
                         <label for="contactMessageText">Message <span class="required">*</span></label>
                         <textarea cols="50" rows="15" id="contactMessageText" name="contactMessageText" maxlength="5000" required></textarea>
                     </div>
-                    <div class="contact-website" aria-hidden="true">
-                        <label for="website">Website</label>
-                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                    </div>
                     @if (Turnstile.Value.IsConfigured)
                     {
                         <div class="cf-turnstile" data-sitekey="@Turnstile.Value.SiteKey" data-theme="dark"></div>

@@ -2,6 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MailKit.Net.Smtp;
 using MailKit.Security;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MimeKit;
 
@@ -10,10 +11,12 @@ namespace Portfolio.Web.Contact
     public class SmtpContactMailer : IContactMailer
     {
         private readonly ContactOptions _options;
+        private readonly ILogger<SmtpContactMailer> _logger;
 
-        public SmtpContactMailer(IOptions<ContactOptions> options)
+        public SmtpContactMailer(IOptions<ContactOptions> options, ILogger<SmtpContactMailer> logger)
         {
             _options = options.Value;
+            _logger = logger;
         }
 
         public bool IsAvailable => _options.IsConfigured;
@@ -38,7 +41,11 @@ namespace Portfolio.Web.Contact
             using var client = new SmtpClient();
             await client.ConnectAsync(_options.SmtpHost, _options.SmtpPort, SecureSocketOptions.StartTls, cancellationToken);
             await client.AuthenticateAsync(_options.SmtpUser, _options.SmtpPassword, cancellationToken);
-            await client.SendAsync(mail, cancellationToken);
+            var relayResponse = await client.SendAsync(mail, cancellationToken);
+
+            // The relay's answer finds the message in its own logs when it does not reach the inbox.
+            _logger.LogInformation("Contact message {MessageId} accepted by the relay: {RelayResponse}", mail.MessageId, relayResponse);
+
             await client.DisconnectAsync(true, cancellationToken);
         }
     }
