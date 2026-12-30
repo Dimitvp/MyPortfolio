@@ -27,6 +27,15 @@ namespace Portfolio.Web.Tests
         }
 
         [Fact]
+        public async Task DownloadResume_ReturnsThePdf()
+        {
+            using var response = await _factory.CreateClient().GetAsync("/Home/DownloadResume");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("application/pdf", response.Content.Headers.ContentType?.MediaType);
+        }
+
+        [Fact]
         public async Task HomePage_HasOneMainHeading()
         {
             var page = await _factory.CreateClient().GetStringAsync("/");
