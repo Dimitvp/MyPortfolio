@@ -13,19 +13,28 @@ namespace Portfolio.Web.Controllers
     {
         public const string RateLimitPolicy = "contact";
 
+        private const string UnavailableMessage =
+            "The contact form is not available right now. Please email me directly.";
+
         private readonly IContactMailer _mailer;
+        private readonly IHumanVerifier _humanVerifier;
         private readonly ILogger<ContactController> _logger;
 
-        public ContactController(IContactMailer mailer, ILogger<ContactController> logger)
+        public ContactController(
+            IContactMailer mailer, IHumanVerifier humanVerifier, ILogger<ContactController> logger)
         {
             _mailer = mailer;
+            _humanVerifier = humanVerifier;
             _logger = logger;
         }
 
         [HttpPost("/contact")]
         [ValidateAntiForgeryToken]
         [EnableRateLimiting(RateLimitPolicy)]
-        public async Task<IActionResult> Send(ContactMessage message, CancellationToken cancellationToken)
+        public async Task<IActionResult> Send(
+            ContactMessage message,
+            [FromForm(Name = TurnstileOptions.TokenFieldName)] string humanToken,
+            CancellationToken cancellationToken)
         {
             if (message.IsFromBot)
             {
@@ -42,7 +51,21 @@ namespace Portfolio.Web.Controllers
             if (!_mailer.IsAvailable)
             {
                 _logger.LogWarning("Contact form used but SMTP is not configured");
-                return StatusCode(503, "The contact form is not available right now. Please email me directly.");
+                return StatusCode(503, UnavailableMessage);
+            }
+
+            // Last check before sending: a token is valid only once, so do not spend it on an invalid message.
+            var visitorIp = HttpContext.Connection.RemoteIpAddress?.ToString();
+            var verification = await _humanVerifier.VerifyAsync(humanToken, visitorIp, cancellationToken);
+
+            if (verification == HumanVerificationResult.Unavailable)
+            {
+                return StatusCode(503, UnavailableMessage);
+            }
+
+            if (verification != HumanVerificationResult.Verified)
+            {
+                return BadRequest("Please confirm that you are human and try again.");
             }
 
             try

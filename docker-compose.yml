@@ -10,6 +10,10 @@ services:
       # (server-only, never committed). Without them the form answers 503.
       Contact__SmtpUser: ${BREVO_SMTP_LOGIN:-}
       Contact__SmtpPassword: ${BREVO_SMTP_KEY:-}
+      # Cloudflare Turnstile keys for the human check on the contact form, also from .env.
+      # Without them the form answers 503, so bots never get through by a missing key.
+      Turnstile__SiteKey: ${TURNSTILE_SITE_KEY:-}
+      Turnstile__SecretKey: ${TURNSTILE_SECRET_KEY:-}
     logging:
       driver: json-file
       options:

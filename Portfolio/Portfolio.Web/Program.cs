@@ -16,6 +16,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.Configure<ContactOptions>(builder.Configuration.GetSection(ContactOptions.SectionName));
 builder.Services.AddSingleton<IContactMailer, SmtpContactMailer>();
 
+builder.Services.Configure<TurnstileOptions>(builder.Configuration.GetSection(TurnstileOptions.SectionName));
+builder.Services.AddHttpClient<IHumanVerifier, TurnstileHumanVerifier>(client => client.Timeout = TimeSpan.FromSeconds(10));
+
 // At most 5 contact form posts per visitor IP every 10 minutes.
 builder.Services.AddRateLimiter(options =>
 {
@@ -67,3 +70,6 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
+// Lets the integration tests start the app.
+public partial class Program { }

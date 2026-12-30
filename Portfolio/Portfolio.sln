@@ -5,6 +5,8 @@ VisualStudioVersion = 15.0.27130.2020
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portfolio.Web", "Portfolio.Web\Portfolio.Web.csproj", "{315CF66C-7A8E-4AE4-886F-2A36CDAF2986}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portfolio.Web.Tests", "Portfolio.Web.Tests\Portfolio.Web.Tests.csproj", "{9459E51D-0B1A-48DE-9975-E8086C194FC9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{315CF66C-7A8E-4AE4-886F-2A36CDAF2986}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{315CF66C-7A8E-4AE4-886F-2A36CDAF2986}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{315CF66C-7A8E-4AE4-886F-2A36CDAF2986}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9459E51D-0B1A-48DE-9975-E8086C194FC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9459E51D-0B1A-48DE-9975-E8086C194FC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9459E51D-0B1A-48DE-9975-E8086C194FC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9459E51D-0B1A-48DE-9975-E8086C194FC9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
