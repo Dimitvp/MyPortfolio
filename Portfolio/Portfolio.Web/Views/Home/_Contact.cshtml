@@ -1,4 +1,7 @@
-﻿<!-- Contact Section
+﻿@using Microsoft.Extensions.Options
+@using Portfolio.Web.Contact
+@inject IOptions<TurnstileOptions> Turnstile
+<!-- Contact Section
 ================================================== -->
 <section id="contact">
     <div class="row section-head">
@@ -38,6 +41,11 @@
                         <label for="website">Website</label>
                         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                     </div>
+                    @if (Turnstile.Value.IsConfigured)
+                    {
+                        <div class="cf-turnstile" data-sitekey="@Turnstile.Value.SiteKey" data-theme="dark"></div>
+                        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                    }
                     <div>
                         <button class="submit">Submit</button>
                         <span id="image-loader">

@@ -164,6 +164,10 @@
          // text(), not html(): the response must never be rendered as markup.
          $('#message-warning').text(message).fadeIn();
          button.prop('disabled', false);
+         // A token works only once, so the next try needs a new one.
+         if (window.turnstile) {
+            window.turnstile.reset();
+         }
       })
       .always(function() {
          $('#image-loader').fadeOut();

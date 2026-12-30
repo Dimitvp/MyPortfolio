@@ -1048,6 +1048,11 @@ footer .social-links li:first-child { margin-left: 0; }
    100% { width: 70%; }
 }
 
+/* Contact form human check, lined up with the fields */
+#contactForm .cf-turnstile {
+   margin: 0 0 30px 26%;
+}
+
 /* Contact form honeypot, hidden from people */
 #contactForm .contact-website {
    position: absolute;
