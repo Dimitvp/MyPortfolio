@@ -8,6 +8,10 @@ services:
     user: "1654"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+    # The server is shared, so trouble here must not starve the other sites.
+    mem_limit: 384m
+    cpus: 1
+    pids_limit: 200
     ports:
       - "127.0.0.1:${PORTFOLIO_PORT:-5090}:8080"
     environment:
