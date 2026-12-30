@@ -13,6 +13,8 @@ using Portfolio.Web.Security;
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
+builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
 
 builder.Services.Configure<ContactOptions>(builder.Configuration.GetSection(ContactOptions.SectionName));
 builder.Services.AddSingleton<IContactMailer, SmtpContactMailer>();
@@ -48,22 +50,26 @@ app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseSecurityHeaders();
-
-app.UseStaticFiles();
 
 app.UseRouting();
 app.UseRateLimiter();
 
 app.UseAuthorization();
 
+// Compressed at publish time; the versioned addresses in the pages are cached for good.
+app.MapStaticAssets();
+
+// MapControllerRoute alone does not hand the versioned addresses to the views; MapControllers does, for every controller.
+app.MapControllers().WithStaticAssets();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapFallbackToController(nameof(HomeController.PageNotFound), "Home");
 
 app.Run();
 

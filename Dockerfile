@@ -11,4 +11,6 @@ COPY --from=build /app .
 ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 USER app
+# A new named volume takes its owner from this folder.
+RUN mkdir -p /home/app/.aspnet/DataProtection-Keys
 ENTRYPOINT ["dotnet", "Portfolio.Web.dll"]
