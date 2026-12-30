@@ -14,6 +14,9 @@ services:
     pids_limit: 200
     ports:
       - "127.0.0.1:${PORTFOLIO_PORT:-5090}:8080"
+    volumes:
+      # Keys that protect the contact form; without them every deploy breaks the form on pages that are already open.
+      - keys:/home/app/.aspnet/DataProtection-Keys
     environment:
       # Brevo SMTP relay for the contact form; values come from .env next to this file
       # (server-only, never committed). Without them the form answers 503.
@@ -28,3 +31,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  keys:

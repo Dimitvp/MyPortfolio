@@ -1,9 +1,17 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dimitar @ViewData["Title"]</title>
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="Portfolio of Dimitar Nikolov, a .NET software engineer based in Sofia, Bulgaria: experience, skills, projects and contact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dimitar Nikolov" />
+    <meta property="og:title" content="@ViewData["Title"]" />
+    <meta property="og:description" content="Experience, skills and projects of a .NET software engineer based in Sofia, Bulgaria." />
+    <meta property="og:url" content="https://dimitar-nikolov.net/" />
+    <meta property="og:image" content="https://dimitar-nikolov.net/images/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -43,9 +51,9 @@
         </footer>
     </div>*@
 
-<script src="~/js/jquery-4.1.0.min.js"></script>
+<script src="~/js/jquery-4.1.0.min.js" asp-append-version="true"></script>
 <script src="~/js/jquery.fittext.js" asp-append-version="true"></script>
-<script src="~/js/jquery.magnific-popup-1.2.0.min.js"></script>
+<script src="~/js/jquery.magnific-popup-1.2.0.min.js" asp-append-version="true"></script>
 <script src="~/js/init.js" asp-append-version="true"></script>
 
 @RenderSection("Scripts", required: false)

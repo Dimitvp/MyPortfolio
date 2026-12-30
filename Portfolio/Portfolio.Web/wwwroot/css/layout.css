@@ -253,12 +253,12 @@ ul#nav li.current a { /*color: #F06000;*/ color:yellow; }
 #resume a, #resume a:visited  { color: #11ABB0; }
 #resume a:hover, #resume a:focus { color: #313131; }
 
-#resume h1 {
+#resume h2 {
    font: 18px/24px 'opensans-bold', sans-serif;
    text-transform: uppercase;
    letter-spacing: 1px;
 }
-    #resume h1 span {
+    #resume h2 span {
         border-bottom: 3px solid #F06000;
         padding-bottom: 6px;
     }
@@ -448,7 +448,7 @@ ul#nav li.current a { /*color: #F06000;*/ color:yellow; }
    padding-top: 90px;
    padding-bottom: 60px;
 }
-#portfolio h1 {
+#portfolio h2 {
    font: 15px/24px 'opensans-semibold', sans-serif;
    text-transform: uppercase;
    letter-spacing: 1px;
@@ -619,14 +619,14 @@ ul#nav li.current a { /*color: #F06000;*/ color:yellow; }
    padding-top: 66px;
    padding-bottom: 48px;
 }
-#call-to-action h1 {
+#call-to-action .header-col h2 {
    font: 18px/24px 'opensans-bold', sans-serif;
    text-transform: uppercase;
    letter-spacing: 3px;
    color: #fff;
 }
-#call-to-action h1 span { display: none; }
-#call-to-action .header-col h1:before {
+#call-to-action .header-col h2 span { display: none; }
+#call-to-action .header-col h2:before {
    font-family: 'FontAwesome';
    content: "\f0ac";
 	padding-right: 10px;
@@ -831,15 +831,15 @@ call-to-action .button {
 #contact a, #contact a:visited  { color: #11ABB0; }
 #contact a:hover, #contact a:focus { color: #fff; }
 
-#contact h1 {
+#contact .header-col h2 {
    font: 18px/24px 'opensans-bold', sans-serif;
    text-transform: uppercase;
    letter-spacing: 3px;
    color: #EBEEEE;
    margin-bottom: 6px;
 }
-#contact h1 span { display: none; }
-#contact h1:before {
+#contact .header-col h2 span { display: none; }
+#contact .header-col h2:before {
    font-family: 'FontAwesome';
    content: "\f0e0";
 	padding-right: 10px;
