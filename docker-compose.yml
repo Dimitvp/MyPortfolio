@@ -1,6 +1,7 @@
 services:
   portfolio:
     build: .
+    image: portfolio:latest
     container_name: portfolio
     restart: unless-stopped
     ports:
