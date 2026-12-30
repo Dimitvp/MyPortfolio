@@ -1,5 +1,6 @@
 # Builds and tests every pull request; a push to master also goes live on dimitar-nikolov.net.
-# The image is built here and sent to the server, which keeps only docker-compose.yml and its own .env.
+# The image is built here and sent to the server, which keeps docker-compose.yml and its own .env.
+# On the server the key can run only deploy/portfolio-deploy.sh, installed as /usr/local/bin/portfolio-deploy.
 # Secrets: DEPLOY_SSH_HOST, DEPLOY_SSH_USER, DEPLOY_SSH_KEY (a key used only for this),
 #          DEPLOY_SSH_KNOWN_HOSTS (the server's host key).
 name: Build and deploy
@@ -32,7 +33,7 @@ jobs:
       group: deploy
       cancel-in-progress: false
     env:
-      APP_DIR: /opt/portfolio
+      DEPLOY: /usr/local/bin/portfolio-deploy
       SERVER: ${{ secrets.DEPLOY_SSH_USER }}@${{ secrets.DEPLOY_SSH_HOST }}
     steps:
       - uses: actions/checkout@v7
@@ -51,7 +52,7 @@ jobs:
           # The server sometimes drops new connections, so open one with retries and share it between the steps.
           printf '%s\n' 'ConnectTimeout 15' 'ControlMaster auto' 'ControlPath ~/.ssh/%C' 'ControlPersist 10m' > ~/.ssh/config
           for attempt in 1 2 3 4 5; do
-            ssh "$SERVER" true > ssh.log 2>&1 < /dev/null && exit 0
+            ssh "$SERVER" "$DEPLOY ping" > ssh.log 2>&1 < /dev/null && exit 0
             echo "Attempt $attempt failed: $(tail -1 ssh.log)"
             sleep 5
           done
@@ -59,18 +60,17 @@ jobs:
           exit 1
 
       - name: Check the server's settings
-        run: ssh "$SERVER" "bash -s -- '$APP_DIR/.env' $(deploy/required-settings.sh docker-compose.yml)" < deploy/check-settings.sh
+        run: ssh "$SERVER" "$DEPLOY check $(sha256sum < docker-compose.yml | cut -d' ' -f1)"
 
       - name: Send image and restart
         run: |
-          docker save portfolio:latest | gzip | ssh "$SERVER" 'gunzip | docker load'
-          scp docker-compose.yml "$SERVER:$APP_DIR/"
-          ssh "$SERVER" "cd '$APP_DIR' && docker compose up -d --no-build"
+          docker save portfolio:latest | gzip | ssh "$SERVER" "$DEPLOY load"
+          ssh "$SERVER" "$DEPLOY up"
 
       - name: Check the live site
         run: |
           curl -sS --fail --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null https://dimitar-nikolov.net/
-          running=$(ssh "$SERVER" "docker inspect portfolio --format '{{.Config.Labels.revision}}'")
+          running=$(ssh "$SERVER" "$DEPLOY revision")
           if [ "$running" != "$GITHUB_SHA" ]; then
             echo "::error::The server runs '$running' instead of $GITHUB_SHA"
             exit 1

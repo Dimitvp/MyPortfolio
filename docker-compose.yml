@@ -4,6 +4,10 @@ services:
     image: portfolio:latest
     container_name: portfolio
     restart: unless-stopped
+    # Whatever image is deployed, it runs as the unprivileged "app" user of the .NET images.
+    user: "1654"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     ports:
       - "127.0.0.1:${PORTFOLIO_PORT:-5090}:8080"
     environment:
