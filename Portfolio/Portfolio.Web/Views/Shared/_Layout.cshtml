@@ -19,10 +19,10 @@
         <script src="js/modernizr.js"></script>
 
     </environment>
-    <link rel="stylesheet" href="~/css/default.css">
-    <link rel="stylesheet" href="~/css/layout.css">
-    <link rel="stylesheet" href="~/css/media-queries.css">
-    <link rel="stylesheet" href="~/css/magnific-popup.css">
+    <link rel="stylesheet" href="~/css/default.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/media-queries.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/magnific-popup.css" asp-append-version="true">
     <link rel="stylesheet" href="/fontawesome-free-5.15.3-web/css/all.css" > <!--load all styles -->
     
 </head>
@@ -65,7 +65,7 @@
 <script src="js/waypoints.js"></script>
 <script src="js/jquery.fittext.js"></script>
 <script src="js/magnific-popup.js"></script>
-<script src="js/init.js"></script>
+<script src="~/js/init.js" asp-append-version="true"></script>
 
 @RenderSection("Scripts", required: false)
 </body>
