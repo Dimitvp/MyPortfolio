@@ -53,19 +53,7 @@ namespace Portfolio.Web.Tests.Contact
             Assert.Null(_verifier.LastToken);
         }
 
-        [Fact]
-        public async Task Send_FilledHoneypot_LooksSuccessfulButDoesNotSend()
-        {
-            _verifier.Result = HumanVerificationResult.Verified;
-
-            var response = await PostFormAsync(website: "https://spam.example");
-
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.Equal(0, _mailer.SentCount);
-        }
-
-        private async Task<HttpResponseMessage> PostFormAsync(
-            string message = "Hello, I would like to talk.", string website = "")
+        private async Task<HttpResponseMessage> PostFormAsync(string message = "Hello, I would like to talk.")
         {
             using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             {
@@ -89,7 +77,6 @@ namespace Portfolio.Web.Tests.Contact
                 ["contactName"] = "Visitor",
                 ["contactEmail"] = "visitor@example.com",
                 ["contactMessageText"] = message,
-                ["website"] = website,
                 ["cf-turnstile-response"] = "widget-token"
             });
             return await client.PostAsync("/contact", form);

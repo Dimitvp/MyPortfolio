@@ -19,10 +19,5 @@ namespace Portfolio.Web.Contact
         [Required(ErrorMessage = "Please enter a message.")]
         [StringLength(5000, MinimumLength = 10, ErrorMessage = "The message must be between 10 and 5000 characters.")]
         public string ContactMessageText { get; set; }
-
-        // Honeypot: hidden from people, filled in by naive bots.
-        public string Website { get; set; }
-
-        public bool IsFromBot => !string.IsNullOrEmpty(Website);
     }
 }

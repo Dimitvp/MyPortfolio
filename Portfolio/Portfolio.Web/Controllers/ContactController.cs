@@ -36,12 +36,6 @@ namespace Portfolio.Web.Controllers
             [FromForm(Name = TurnstileOptions.TokenFieldName)] string humanToken,
             CancellationToken cancellationToken)
         {
-            if (message.IsFromBot)
-            {
-                // Look successful so the bot does not retry.
-                return Content("OK");
-            }
-
             if (!ModelState.IsValid)
             {
                 var error = ModelState.Values.SelectMany(v => v.Errors).First().ErrorMessage;
