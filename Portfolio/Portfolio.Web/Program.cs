@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Portfolio.Web.Contact;
 using Portfolio.Web.Controllers;
+using Portfolio.Web.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -51,12 +52,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.Use(async (context, next) =>
-{
-    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
-    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-    await next();
-});
+app.UseSecurityHeaders();
 
 app.UseStaticFiles();
 

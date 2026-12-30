@@ -37,26 +37,22 @@
 /* Highlight the current section in the navigation bar
 ------------------------------------------------------*/
 
-	var sections = $("section");
 	var navigation_links = $("#nav-wrap a");
 
-	sections.waypoint({
+	// The current section is the one that crosses a line 35% below the top of the window.
+	var section_observer = new IntersectionObserver(function(entries) {
 
-      handler: function(event, direction) {
+		entries.filter(function(entry) { return entry.isIntersecting; }).forEach(function(entry) {
 
-		   var active_section;
+			navigation_links.parent().removeClass("current");
+			$('#nav-wrap a[href="#' + entry.target.id + '"]').parent().addClass("current");
 
-			active_section = $(this);
-			if (direction === "up") active_section = active_section.prev();
+		});
 
-			var active_link = $('#nav-wrap a[href="#' + active_section.attr("id") + '"]');
+	}, { rootMargin: '-35% 0px -65% 0px' });
 
-         navigation_links.parent().removeClass("current");
-			active_link.parent().addClass("current");
-
-		},
-		offset: '35%'
-
+	$("#home, section").each(function() {
+		section_observer.observe(this);
 	});
 
 
@@ -117,21 +113,6 @@
     		$.magnificPopup.close();
     });
 
-
-/*----------------------------------------------------*/
-/*	Flexslider
-/*----------------------------------------------------*/
-   $('.flexslider').flexslider({
-      namespace: "flex-",
-      controlsContainer: ".flex-container",
-      animation: 'slide',
-      controlNav: true,
-      directionNav: false,
-      smoothHeight: true,
-      slideshowSpeed: 7000,
-      animationSpeed: 600,
-      randomize: false,
-   });
 
 /*----------------------------------------------------*/
 /*	contact form

@@ -5,26 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dimitar @ViewData["Title"]</title>
 
-    <environment include="Development">
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
-        <link rel="stylesheet" href="~/css/site.css" />
-        <script src="js/modernizr.js"></script>
-
-    </environment>
-    <environment exclude="Development">
-        <link rel="stylesheet" href="https://ajax.aspnetcdn.com/ajax/bootstrap/3.3.7/css/bootstrap.min.css"
-              asp-fallback-href="~/lib/bootstrap/dist/css/bootstrap.min.css"
-              asp-fallback-test-class="sr-only" asp-fallback-test-property="position" asp-fallback-test-value="absolute" />
-        <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
-        <script src="js/modernizr.js"></script>
-
-    </environment>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/default.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/media-queries.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/magnific-popup.css" asp-append-version="true">
-    <link rel="stylesheet" href="/fontawesome-free-5.15.3-web/css/all.css" > <!--load all styles -->
-    
+    <link rel="stylesheet" href="~/fontawesome-free-5.15.3-web/css/all.min.css" asp-append-version="true">
 </head>
 <body>
 @RenderBody()
@@ -56,15 +43,9 @@
         </footer>
     </div>*@
 
-<script defer src="/fontawesome-free-5.15.3-web/js/all.js"></script> <!--load all styles -->
-@* One jQuery for the whole page: every plugin below is written against 1.x. *@
-<script src="~/js/jquery-1.10.2.min.js"></script>
-<script type="text/javascript" src="js/jquery-migrate-1.2.1.min.js"></script>
-
-<script src="js/jquery.flexslider.js"></script>
-<script src="js/waypoints.js"></script>
-<script src="js/jquery.fittext.js"></script>
-<script src="js/magnific-popup.js"></script>
+<script src="~/js/jquery-4.1.0.min.js"></script>
+<script src="~/js/jquery.fittext.js" asp-append-version="true"></script>
+<script src="~/js/jquery.magnific-popup-1.2.0.min.js"></script>
 <script src="~/js/init.js" asp-append-version="true"></script>
 
 @RenderSection("Scripts", required: false)
