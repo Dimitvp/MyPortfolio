@@ -48,6 +48,15 @@ jobs:
           install -d -m 700 ~/.ssh
           (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The server sometimes drops new connections, so open one with retries and share it between the steps.
+          printf '%s\n' 'ConnectTimeout 15' 'ControlMaster auto' 'ControlPath ~/.ssh/%C' 'ControlPersist 10m' > ~/.ssh/config
+          for attempt in 1 2 3 4 5; do
+            ssh "$SERVER" true > ssh.log 2>&1 < /dev/null && exit 0
+            echo "Attempt $attempt failed: $(tail -1 ssh.log)"
+            sleep 5
+          done
+          echo "::error::Cannot connect to the server"
+          exit 1
 
       - name: Check the server's settings
         run: ssh "$SERVER" "bash -s -- '$APP_DIR/.env' $(deploy/required-settings.sh docker-compose.yml)" < deploy/check-settings.sh
