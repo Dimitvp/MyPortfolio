@@ -1,0 +1,68 @@
+# Builds and tests every pull request; a push to master also goes live on dimitar-nikolov.net.
+# The image is built here and sent to the server, which keeps only docker-compose.yml and its own .env.
+# Secrets: DEPLOY_SSH_HOST, DEPLOY_SSH_USER, DEPLOY_SSH_KEY (a key used only for this),
+#          DEPLOY_SSH_KNOWN_HOSTS (the server's host key).
+name: Build and deploy
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test Portfolio/Portfolio.sln -c Release
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    env:
+      APP_DIR: /opt/portfolio
+      SERVER: ${{ secrets.DEPLOY_SSH_USER }}@${{ secrets.DEPLOY_SSH_HOST }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t portfolio:latest --label "revision=$GITHUB_SHA" .
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Check the server's settings
+        run: ssh "$SERVER" "bash -s -- '$APP_DIR/.env' $(deploy/required-settings.sh docker-compose.yml)" < deploy/check-settings.sh
+
+      - name: Send image and restart
+        run: |
+          docker save portfolio:latest | gzip | ssh "$SERVER" 'gunzip | docker load'
+          scp docker-compose.yml "$SERVER:$APP_DIR/"
+          ssh "$SERVER" "cd '$APP_DIR' && docker compose up -d --no-build"
+
+      - name: Check the live site
+        run: |
+          curl -sS --fail --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null https://dimitar-nikolov.net/
+          running=$(ssh "$SERVER" "docker inspect portfolio --format '{{.Config.Labels.revision}}'")
+          if [ "$running" != "$GITHUB_SHA" ]; then
+            echo "::error::The server runs '$running' instead of $GITHUB_SHA"
+            exit 1
+          fi
