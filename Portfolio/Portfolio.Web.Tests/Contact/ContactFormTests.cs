@@ -53,6 +53,19 @@ namespace Portfolio.Web.Tests.Contact
             Assert.Null(_verifier.LastToken);
         }
 
+        [Fact]
+        public async Task Send_MessageWithLink_AsksToRemoveItAndDoesNotSend()
+        {
+            _verifier.Result = HumanVerificationResult.Verified;
+
+            var response = await PostFormAsync(message: "Great rates at https://spam.example today.");
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.Contains("Links are not accepted", await response.Content.ReadAsStringAsync());
+            Assert.Null(_verifier.LastToken);
+            Assert.Equal(0, _mailer.SentCount);
+        }
+
         private async Task<HttpResponseMessage> PostFormAsync(string message = "Hello, I would like to talk.")
         {
             using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
